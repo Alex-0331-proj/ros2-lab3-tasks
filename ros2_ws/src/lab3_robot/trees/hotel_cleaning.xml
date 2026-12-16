@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root BTCPP_format="4" main_tree_to_execute="HotelCleaning">
+  <BehaviorTree ID="HotelCleaning">
+    <Sequence name="clean_hotel_room">
+      <Fallback name="check_pillows">
+        <PillowsPresent/>
+        <RestockPillows/>
+      </Fallback>
+      <Fallback name="check_sheets">
+        <SheetsPresent/>
+        <RestockSheets/>
+      </Fallback>
+      <Fallback name="clean_stain_if_necessary">
+        <BedIsClean/>
+        <RetryUntilSuccessful num_attempts="3">
+          <CleanBed/>
+        </RetryUntilSuccessful>
+      </Fallback>
+      <ReplaceLinen/>
+      <Fallback name="seasonal_duvet">
+        <Sequence>
+          <SummerSeason/>
+          <InstallLightDuvet/>
+        </Sequence>
+        <InstallWarmDuvet/>
+      </Fallback>
+    </Sequence>
+  </BehaviorTree>
+</root>

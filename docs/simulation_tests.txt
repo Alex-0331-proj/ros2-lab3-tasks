@@ -1,0 +1,9 @@
+test_acceleration_bound (test_model.ControlTests.test_acceleration_bound) ... ok
+test_initial_and_final (test_model.ControlTests.test_initial_and_final) ... ok
+test_input_validation (test_model.ControlTests.test_input_validation) ... ok
+test_predictor_reduces_overshoot_at_selected_parameters (test_model.ControlTests.test_predictor_reduces_overshoot_at_selected_parameters) ... ok
+
+----------------------------------------------------------------------
+Ran 4 tests in 0.004s
+
+OK
